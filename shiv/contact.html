@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ShivShmboo Saree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --maroon: #800000; --gold: #D4AF37; }
+        body { font-family: 'Poppins', sans-serif; background: #fdfaf7; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        .contact-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .contact-container h2 { color: var(--maroon); margin-bottom: 10px; }
+        .contact-container p { color: #666; font-size: 14px; margin-bottom: 30px; }
+
+        .form-group { text-align: left; margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: #333; }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .form-group textarea { height: 100px; resize: none; }
+
+        .submit-btn {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: #5a0000; transform: translateY(-2px); }
+        
+        .back-home { display: inline-block; margin-top: 20px; text-decoration: none; color: var(--maroon); font-size: 14px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="contact-container">
+        <h2>Contact ShivShmboo</h2>
+        <p>Apni details bharein, hum aapse jald hi sampark karenge.</p>
+        
+        <form id="contactForm">
+            <div class="form-group">
+                <label>Pura Naam (Full Name)</label>
+                <input type="text" id="name" placeholder="Apna naam likhein" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="number" placeholder="9876XXXXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label>Saree ki details ya Message</label>
+                <textarea id="details" placeholder="Aapko kaunsi saree chahiye?"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Save & Send</button>
+        </form>
+
+        <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Back to Shop</a>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const number = document.getElementById('number').value;
+            const details = document.getElementById('details').value;
+
+            // Local Storage mein save karna
+            const userData = { name, number, details, date: new Date().toLocaleString() };
+            localStorage.setItem('lastContact', JSON.stringify(userData));
+
+            alert('Dhanyawad ' + name + '! Aapki details save ho gayi hain.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
